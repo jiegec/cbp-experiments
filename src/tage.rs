@@ -87,7 +87,7 @@ impl TageHistoryRegister {
             TageHistoryRegisterConfig::PHR(tage_phrconfig) => {
                 // step 1: shift
                 // the bitvec is lsb first
-                self.bits.shift_right(tage_phrconfig.shift);
+                self.bits.shift_end(tage_phrconfig.shift);
 
                 // step 2: xor footprint
                 for (bit, formula) in tage_phrconfig.footprint.iter().rev().enumerate() {

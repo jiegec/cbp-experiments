@@ -387,9 +387,7 @@ fn main() -> anyhow::Result<()> {
 
     // plot
     let plot_path = format!("{}.png", args.output_prefix);
-    Mpl::new()
-        & CustomPrelude
-        & c::DefInit
+    Mpl::new().with_imports(CustomPrelude.py_cmd())
         & c::plot(
             (0..slices.len()).map(|num| num as f64),
             prediction.map(|num| *num as f64),
